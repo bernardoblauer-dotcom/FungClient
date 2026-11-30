@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FungClient</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #160D18;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+header { padding: 70px 20px 35px; }
+h1 { color: #B52D48; font-size: 52px; }
+p { color: #d4c5d5; line-height: 1.7; }
+main {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+}
+section {
+    background: #261827;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 20px 0;
+}
+footer {
+    padding: 30px;
+    color: #a99aaa;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>🍄 FungClient</h1>
+    <p>Um launcher independente para Minecraft.</p>
+</header>
+
+<main>
+    <section>
+        <h2>Sobre o projeto</h2>
+        <p>
+            O FungClient é um projeto independente desenvolvido
+            para oferecer uma experiência personalizada de
+            inicialização e gerenciamento do Minecraft.
+        </p>
+    </section>
+
+    <section>
+        <h2>Nosso objetivo</h2>
+        <p>
+            Criar uma interface moderna, organizada e fácil
+            de usar, com identidade visual própria.
+        </p>
+    </section>
+</main>
+
+<footer>
+    NÃO É UM PRODUTO OU SERVIÇO OFICIAL DO MINECRAFT.
+    NÃO É APROVADO NEM ASSOCIADO À MOJANG OU À MICROSOFT.
+</footer>
+</body>
+</html>
