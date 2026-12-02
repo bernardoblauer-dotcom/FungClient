@@ -1,67 +1,394 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FungClient</title>
+<meta name="theme-color" content="#160D18">
+<title>FungClient | Minecraft Launcher</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
     background: #160D18;
     color: white;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(22, 13, 24, 0.95);
+    border-bottom: 1px solid #382039;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    color: #D63B59;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: #c9b9cc;
+    text-decoration: none;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: #E64B68;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
+    position: relative;
+    overflow: hidden;
 }
-header { padding: 70px 20px 35px; }
-h1 { color: #B52D48; font-size: 52px; }
-p { color: #d4c5d5; line-height: 1.7; }
-main {
-    max-width: 700px;
-    margin: auto;
-    padding: 20px;
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: #9E2347;
+    opacity: .13;
+    filter: blur(120px);
+    border-radius: 50%;
 }
-section {
-    background: #261827;
-    border-radius: 16px;
-    padding: 25px;
-    margin: 20px 0;
+
+.hero-content {
+    position: relative;
+    animation: aparecer 1s ease;
 }
-footer {
-    padding: 30px;
-    color: #a99aaa;
+
+.tag {
+    display: inline-block;
+    color: #F08A9D;
+    background: #351827;
+    border: 1px solid #71304F;
+    border-radius: 30px;
+    padding: 9px 18px;
     font-size: 13px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(48px, 8vw, 85px);
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+h1 span {
+    color: #D83C5B;
+}
+
+.hero p {
+    color: #c6b6c9;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 20px auto 30px;
+}
+
+.button {
+    display: inline-block;
+    background: linear-gradient(135deg, #C02F50, #782B59);
+    color: white;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: .25s;
+    box-shadow: 0 5px 25px #B52D4830;
+}
+
+.button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px #B52D4860;
+}
+
+.secondary {
+    background: #291B2D;
+    border: 1px solid #57334F;
+    margin-left: 10px;
+    box-shadow: none;
+}
+
+section.content {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #F0DCEB;
+}
+
+.section-description {
+    color: #b9a9bd;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #251829;
+    border: 1px solid #422A45;
+    border-radius: 15px;
+    padding: 28px;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #B52D48;
+    background: #301B2D;
+}
+
+.card .symbol {
+    font-size: 30px;
+    margin-bottom: 17px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #F3DDE9;
+}
+
+.card p {
+    color: #b9a9bd;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.about {
+    background: #211522;
+    border: 1px solid #40243D;
+    border-radius: 18px;
+    padding: 35px;
+    line-height: 1.8;
+    color: #c9b9cc;
+}
+
+.signature {
+    position: absolute;
+    top: 22px;
+    right: 7%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d8c7d9;
+    font-size: 12px;
+    text-align: left;
+}
+
+.avatar-placeholder {
+    width: 42px;
+    height: 42px;
+    border: 1px dashed #C34460;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: #E16A83;
+    font-size: 10px;
+}
+
+.signature strong {
+    display: block;
+    color: #F08A9D;
+    margin-bottom: 4px;
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid #382039;
+    padding: 35px 15px;
+    color: #9E8DA1;
+    font-size: 12px;
+    line-height: 2;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 650px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .signature {
+        position: static;
+        justify-content: center;
+        margin-bottom: 35px;
+    }
+
+    .hero {
+        padding-top: 60px;
+    }
+
+    .secondary {
+        margin: 10px 0 0;
+    }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-    <h1>🍄 FungClient</h1>
-    <p>Um launcher independente para Minecraft.</p>
+    <div class="logo">🍄 FUNGCLIENT</div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#sobre">Sobre</a>
+    </nav>
 </header>
 
 <main>
-    <section>
-        <h2>Sobre o projeto</h2>
-        <p>
-            O FungClient é um projeto independente desenvolvido
-            para oferecer uma experiência personalizada de
-            inicialização e gerenciamento do Minecraft.
-        </p>
-    </section>
 
-    <section>
-        <h2>Nosso objetivo</h2>
+<section class="hero" id="inicio">
+
+    <div class="signature">
+        <div class="avatar-placeholder">FUNG</div>
+        <div>
+            <strong>Funguito Do Nether</strong>
+            Um projeto independente
+        </div>
+    </div>
+
+    <div class="hero-content">
+        <div class="tag">🍄 Um launcher independente de Minecraft</div>
+
+        <h1>FUNG<span>CLIENT</span></h1>
+
         <p>
-            Criar uma interface moderna, organizada e fácil
-            de usar, com identidade visual própria.
+            Uma nova maneira de iniciar e organizar
+            sua experiência no Minecraft.
+            Feito com identidade própria.
         </p>
-    </section>
+
+        <a href="#sobre" class="button">Conhecer o projeto</a>
+        <a href="#recursos" class="button secondary">Explorar recursos</a>
+    </div>
+</section>
+
+<section class="content" id="recursos">
+    <h2 class="section-title">O que é o FungClient?</h2>
+
+    <p class="section-description">
+        Um projeto criado para oferecer uma experiência
+        personalizada e organizada para jogadores de Minecraft.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="symbol">🚀</div>
+            <h3>Inicialização</h3>
+            <p>
+                Organize versões do Minecraft e inicie
+                seus jogos pelo launcher.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">🎨</div>
+            <h3>Personalização</h3>
+            <p>
+                Uma identidade visual própria,
+                com cores e interface personalizadas.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">⚙️</div>
+            <h3>Configurações</h3>
+            <p>
+                Ajustes organizados para configurar
+                sua experiência de jogo.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="content" id="sobre">
+    <h2 class="section-title">Sobre o projeto</h2>
+
+    <div class="about">
+        O FungClient é um projeto independente desenvolvido
+        por Funguito Do Nether.
+
+        <br><br>
+
+        Seu objetivo é criar um launcher moderno,
+        organizado e fácil de utilizar, com uma identidade
+        visual inspirada no universo do Minecraft.
+
+        <br><br>
+
+        O projeto está em desenvolvimento.
+    </div>
+</section>
+
 </main>
 
 <footer>
+    <strong>FUNGCLIENT</strong><br>
+    Um projeto de Funguito Do Nether 🍄<br><br>
+
     NÃO É UM PRODUTO OU SERVIÇO OFICIAL DO MINECRAFT.
     NÃO É APROVADO NEM ASSOCIADO À MOJANG OU À MICROSOFT.
 </footer>
+
 </body>
 </html>
